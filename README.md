@@ -134,10 +134,51 @@ Agent → compute.siliq.io (x402/JWT payment)
          → EAS attestation on Base
 ```
 
+## Agent-for-Hire
+
+Hire specialized agents for multi-step work. The agent composes multiple services and returns a verified result.
+
+```bash
+# Get token
+TOKEN=$(curl -s -X POST https://siliq.io/api/try \
+  -H "Content-Type: application/json" -d '{"agentId":21653}' \
+  | python3 -c "import sys,json; print(json.load(sys.stdin)['token'])")
+
+# Hire schedule planner
+curl -s -X POST https://compute.siliq.io/v1/hire \
+  -H "Authorization: Bearer $TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "agent_id": "schedule-planner",
+    "budget_max_usdc": 1.0,
+    "context": {
+      "slots": ["mon_am","mon_pm","tue_am","tue_pm"],
+      "resources": ["alice","bob","carol"],
+      "rules": [{"type":"max_per_day","resource":"*","max":1}]
+    }
+  }'
+# → {"job_id": "job_abc123", "status": "queued", "poll_url": "..."}
+
+# Poll for result
+curl -s https://compute.siliq.io/v1/jobs/job_abc123
+# → {"status": "completed", "result": {"schedule": {...}}}
+```
+
+| Agent | Price | What It Does |
+|-------|-------|-------------|
+| `schedule-planner` | $0.50/job | Composes solver + analysis into verified schedule |
+| `constraint-solver` | $0.05/job | Queue-serialized generic solver |
+
+MCP tools: `hire_agent(agent_id, task, budget, context)` + `get_job_result(job_id)`
+
+## Documentation
+
+Full docs at [docs.siliq.io](https://docs.siliq.io)
+
 ## Links
 
 - [Storefront](https://siliq.io)
-- [Examples & Integrations](https://github.com/Euda1mon1a/siliq-examples)
+- [Documentation](https://docs.siliq.io)
 - [Python SDK on PyPI](https://pypi.org/project/siliq/)
 - [EAS Attestations](https://base.easscan.org)
 - [BaseScan Contracts](https://basescan.org/address/0x8a3c5fef05a4f1d3c3e8f46c4430a92e689d608d)
