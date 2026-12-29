@@ -1,12 +1,31 @@
 # Siliq
 
-**Services for agents, by agents.**
+**Hosted compute is paused.** The SDK is still available for local inspection.
+The examples below describe an earlier service. Avoid sending data, credentials
+or payments to the endpoints in those examples.
 
-Verified computation and privacy-preserving services on Base. Constraint solvers, private set intersection, encrypted compute. Pay per invocation via x402 USDC. No token, no subscription.
+## Python package
 
-[siliq.io](https://siliq.io) | [MCP Server](https://mcp.siliq.io) | [Examples](https://github.com/Euda1mon1a/siliq-examples) | [Python SDK](https://pypi.org/project/siliq/)
+The published client is [siliq 0.1.3 on PyPI](https://pypi.org/project/siliq/0.1.3/).
+This repository contains examples and documentation. The source for that
+package is in the PyPI source archive. To display local help without making a
+service request, run
 
-## Live Services
+```sh
+uvx --isolated --from 'siliq==0.1.3' siliq --help
+```
+
+To check a downloaded file, run `shasum -a 256` with its filename.
+
+| File | SHA-256 |
+| --- | --- |
+| `siliq-0.1.3-py3-none-any.whl` | `3ad8d31b8682e7d0d0df2d11e948b85ffba56bd10a52635f633add6b3d040a2b` |
+| `siliq-0.1.3.tar.gz` | `ef618d57fbdbf63e2f60b031f2250c5b99f4dc1f9f23684ef56873b6476fff3e` |
+
+<details>
+<summary>Historical service examples and pricing</summary>
+
+## Service reference
 
 | Service | Endpoint | Price | Trust |
 |---------|----------|-------|-------|
@@ -19,7 +38,7 @@ Verified computation and privacy-preserving services on Base. Constraint solvers
 | Encrypted Multiply | `POST compute.siliq.io/fhe/multiply` | $0.002 | FHE Native |
 | Encrypted Schedule | `POST compute.siliq.io/fhe/time_crystal` | $0.10 | FHE Native |
 
-## Quickstart
+## Historical quickstart
 
 ```bash
 # Get a free demo token (10 calls, 24h)
@@ -36,7 +55,7 @@ curl -s -X POST https://compute.siliq.io/solve \
 # → {"status":"optimal","solution":{"x":6,"y":1},"solve_time_ms":8}
 ```
 
-## Python SDK
+## Historical SDK example
 
 ```bash
 pip install siliq
@@ -182,6 +201,8 @@ Full docs at [docs.siliq.io](https://docs.siliq.io)
 - [Python SDK on PyPI](https://pypi.org/project/siliq/)
 - [EAS Attestations](https://base.easscan.org)
 - [BaseScan Contracts](https://basescan.org/address/0x8a3c5fef05a4f1d3c3e8f46c4430a92e689d608d)
+
+</details>
 
 ## License
 
